@@ -1,0 +1,73 @@
+{
+  "name": "postura-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:predictor": "node scripts/build-predictor.js",
+    "pack": "electron-builder --dir",
+    "dist": "npm run build:predictor && electron-builder --win nsis"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@mediapipe/camera_utils": "^0.3.1675466862",
+    "@mediapipe/drawing_utils": "^0.3.1675466124",
+    "@mediapipe/pose": "^0.5.1675469404",
+    "chart.js": "^4.5.1",
+    "electron": "^41.2.0",
+    "jspdf": "^4.2.1",
+    "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.happybody.app",
+    "productName": "HappyBody",
+    "directories": {
+      "output": "dist-final"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/@mediapipe/**/*"
+    ],
+    "files": [
+      "main.js",
+      "renderer.js",
+      "index.html",
+      "alert.html",
+      "database.js",
+      "posture-engine.js",
+      "pose.js",
+      "icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "postura.db",
+        "to": "postura.db"
+      },
+      {
+        "from": "predictor",
+        "to": "predictor",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

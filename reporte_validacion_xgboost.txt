@@ -1,0 +1,25 @@
+Validacion XGBoost - Postura
+
+Filas totales: 1162
+Entrenamiento: 929
+Validacion: 233
+Accuracy: 0.9399
+
+Distribucion de clases:
+{'mala': 724, 'buena': 438}
+
+Classification report:
+              precision    recall  f1-score   support
+
+       buena       0.89      0.97      0.92        88
+        mala       0.98      0.92      0.95       145
+
+    accuracy                           0.94       233
+   macro avg       0.93      0.95      0.94       233
+weighted avg       0.94      0.94      0.94       233
+
+Matriz de confusion:
+[[ 85   3]
+ [ 11 134]]
+
+Modelo guardado en: modelo_postura_xgboost.pkl
